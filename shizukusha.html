@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>しずく舎 カフェサイト（制作サンプル）</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--cherry:#e0324a;--white:light-dark(#ffffff,#1c1512);--whiteink:light-dark(#17100c,#f2e9e1);--whitesub:light-dark(#6a5a50,#b8a89c);--whiteline:light-dark(#e7e0da,#33271f);--whitepanel:light-dark(#f5f1ed,#261c17)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+body{--b:#110b08;--f:#f2e9e1;--s:#b3a296;--l:rgba(255,255,255,.14);--p:#1c1410}
+body[data-tone=light]{--b:var(--white);--f:var(--whiteink);--s:var(--whitesub);--l:var(--whiteline);--p:var(--whitepanel)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--b);color:var(--f);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;transition:background-color .7s ease,color .7s ease}
+h1,h2,h3,.logo,.big,.times time,.pr{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.12;margin:0 0 18px;font-weight:900;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.25;margin:0 0 18px;font-weight:900}
+h3{font-size:19px;line-height:1.45;margin:0 0 4px;font-weight:700}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--s)}
+.nav{position:fixed;inset:0 0 auto;z-index:9;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--b) 78%,transparent);backdrop-filter:blur(8px);transition:background-color .7s}
+.nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;font-size:14px;border-radius:999px}
+.links a:hover{background:var(--l)}
+.links a.cta{background:var(--cherry);color:#fff;font-weight:700}
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:end;padding:96px max(5vw,16px) clamp(40px,6vw,80px);overflow:hidden;background:#0b0705;color:#f2e9e1}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:relative;max-width:560px}
+.copy .lead{color:#c9b8aa;font-size:17px;max-width:30em}
+.split .ln{white-space:nowrap}
+.split .ln span{display:inline-block}
+.go .split .ln span{animation:gather .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes gather{from{opacity:0;transform:translateY(-48px) rotate(-120deg) scale(.4)}to{opacity:1;transform:none}}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px "Noto Sans JP",sans-serif;text-decoration:none;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:transform .2s,background-color .2s}
+.btn.main{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.links a:focus-visible{outline:3px solid var(--cherry);outline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;color:#c9b8aa}
+.dot{width:9px;height:9px;border-radius:50%;background:#7bd389;flex:none}
+.dot.off{background:var(--cherry)}
+.steam{fill:none;stroke:#fff3e6;stroke-width:6;stroke-linecap:round;opacity:0;animation:rise 4.5s ease-in-out infinite}
+.steam.b{animation-delay:1.5s}.steam.c{animation-delay:3s}
+@keyframes rise{0%{transform:translateY(16px);opacity:0}35%{opacity:.5}100%{transform:translateY(-40px);opacity:0}}
+.statement{text-align:left}
+.big{font-size:clamp(40px,8.4vw,112px);line-height:1.08;font-weight:900;letter-spacing:-.03em;margin:0 0 28px}
+.big em{font-style:normal;color:var(--cherry)}
+.statement p:not(.big){max-width:34em;font-size:17px}
+.look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);align-items:start}
+.look figure{margin:0}
+.look figure:nth-child(2){margin-top:clamp(0px,8vw,120px)}
+.look figure:nth-child(3){margin-top:clamp(0px,3vw,40px)}
+.ph{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+figcaption{padding-top:14px}
+figcaption p{color:var(--s);font-size:15px;margin:0}
+.rv{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{opacity:0;transform:translateY(80px)}
+.menuhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--l);background:transparent;color:var(--f);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--f);color:var(--b);border-color:var(--f)}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:18px 0;border-top:1px solid var(--l)}
+.item b{font-size:17px}
+.pr{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item span{grid-column:1/-1;color:var(--s);font-size:14px}
+.tag{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--cherry);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.note{font-size:14px;color:var(--s);margin-top:18px}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
+.times{list-style:none;margin:0;padding:0}
+.times li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--l)}
+.times time{font-size:30px;font-weight:900;line-height:1.2;white-space:nowrap}
+.times li:first-child time{color:var(--cherry)}
+.times p{margin:0;color:var(--s);font-size:15px}
+.news{list-style:none;padding:0;margin:0 0 clamp(40px,6vw,80px)}
+.news li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--l)}
+.news time{color:var(--s);font-variant-numeric:tabular-nums;white-space:nowrap}
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 8px;border-top:1px solid var(--l);vertical-align:top}
+th{width:7em;font-weight:700;white-space:nowrap}
+.res{background:var(--p);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px "Noto Sans JP",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--l);background:var(--b);color:var(--f);min-height:48px}
+textarea{min-height:88px;resize:vertical}
+.res .btn{width:100%;margin-top:20px}
+.msg{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--b);border:1.5px solid var(--cherry);display:none}
+.msg.on{display:block}
+.err{color:var(--cherry);font-size:14px;margin-top:6px;display:none}
+.err.on{display:block}
+footer{background:#0b0705;color:#e9dfd6}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer .end{font-size:clamp(40px,7vw,88px);font-weight:900;line-height:1.05;grid-column:1/-1;margin:0 0 20px;font-family:"Zen Kaku Gothic New",sans-serif;letter-spacing:-.03em}
+footer ul{list-style:none;padding:0;margin:0;line-height:2.3}
+footer p,footer li{font-size:15px}
+.sample{font-size:13px;opacity:.7;grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.steam{animation:none;opacity:.35}.go .split .ln span{animation:none}.rv,.rv.pre{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}body{transition:none}}
+@media(max-width:900px){.day,.access{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-of-type{grid-column:1/-1}}
+@media(max-width:700px){.hero{display:block;padding:84px 16px 32px;min-height:0}.hero>svg{position:relative;height:340px;width:calc(100% + 32px);margin:24px -16px 0;inset:auto}.look{grid-template-columns:minmax(0,1fr)}.look figure:nth-child(n){margin-top:0}.ph{aspect-ratio:5/4}}
+@media(max-width:600px){.links{margin-left:0;width:100%}.links .hs{display:none}.board,.row{grid-template-columns:minmax(0,1fr)}.times li{grid-template-columns:4.2em minmax(0,1fr);gap:12px}.times time{font-size:23px}.news li{grid-template-columns:minmax(0,1fr);gap:0}footer .wrap{grid-template-columns:minmax(0,1fr)}th{width:5.5em}}
+</style>
+</head>
+<body data-tone="dark">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="room" cx=".7" cy=".55" r=".75"><stop offset="0" stop-color="#2a1b13"/><stop offset=".55" stop-color="#120b08"/><stop offset="1" stop-color="#060403"/></radialGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2bd" stop-opacity=".34"/><stop offset="1" stop-color="#ffcf98" stop-opacity=".06"/></linearGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#ffd7a6" stop-opacity=".5"/><stop offset="1" stop-color="#ffd7a6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22160f"/><stop offset="1" stop-color="#070504"/></linearGradient>
+    <linearGradient id="cupg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc4ba"/><stop offset=".3" stop-color="#fbf7f3"/><stop offset=".75" stop-color="#e6ddd4"/><stop offset="1" stop-color="#a89c91"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="refl"><rect x="0" y="600" width="1400" height="300" fill="url(#fade)"/></mask>
+    <radialGradient id="bok"><stop offset="0" stop-color="#e0a060" stop-opacity=".55"/><stop offset=".7" stop-color="#e0a060" stop-opacity=".18"/><stop offset="1" stop-color="#e0a060" stop-opacity="0"/></radialGradient>
+    <g id="bean"><ellipse rx="18" ry="12" fill="#5a321d"/><ellipse rx="18" ry="12" fill="#2b170d" opacity=".45" transform="translate(3 3) scale(.85)"/><path d="M-15 1q15-8 30 0" stroke="#1d0f07" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-5" cy="-6" rx="8" ry="3" fill="#a8714b" opacity=".55"/></g>
+    <g id="cup">
+      <ellipse cx="1000" cy="588" rx="160" ry="28" fill="#cfc4ba"/>
+      <ellipse cx="1000" cy="580" rx="150" ry="24" fill="#f4eee8"/>
+      <ellipse cx="1000" cy="580" rx="92" ry="12" fill="#d8cdc3"/>
+      <path d="M1094 462q66-4 58 52t-66 44" fill="none" stroke="#e6ddd4" stroke-width="20" stroke-linecap="round"/>
+      <path d="M900 440h200l-14 112q-6 30-40 30h-92q-34 0-40-30z" fill="url(#cupg)"/>
+      <ellipse cx="1000" cy="440" rx="100" ry="18" fill="#f7f2ed"/>
+      <ellipse cx="1000" cy="442" rx="88" ry="13" fill="#9a6439"/>
+      <ellipse cx="1000" cy="443" rx="74" ry="10" fill="#3b1f10"/>
+      <path d="M926 462q4 60 18 96" stroke="#fff" stroke-width="8" fill="none" opacity=".7" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<nav class="nav" aria-label="メインメニュー">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z" fill="#e0324a"/></svg>しずく舎</a>
+    <div class="links"><a href="#story">こだわり</a><a class="hs" href="#look">店のこと</a><a href="#menu">メニュー</a><a class="hs" href="#day">一日</a><a href="#access">アクセス</a><a class="cta" href="#reserve">予約</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top" data-tone="dark">
+  <svg id="scene" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="スポットライトに照らされたコーヒーカップ">
+    <rect width="1400" height="800" fill="url(#room)"/>
+    <path d="M940-40h120l250 640H690z" fill="url(#cone)"/>
+    <rect y="600" width="1400" height="200" fill="url(#table)"/>
+    <ellipse cx="1000" cy="604" rx="360" ry="64" fill="url(#pool)"/>
+    <g mask="url(#refl)"><use href="#cup" transform="translate(0 1232) scale(1 -1)"/></g>
+    <use href="#cup"/>
+    <path class="steam" d="M968 420q-14-22 0-44t0-44"/>
+    <path class="steam b" d="M1000 416q-14-22 0-44t0-44"/>
+    <path class="steam c" d="M1032 420q-14-22 0-44t0-44"/>
+    <g><use href="#bean" x="760" y="640"/><use href="#bean" x="800" y="664" transform="rotate(25 800 664)"/><use href="#bean" x="1200" y="650" transform="rotate(-30 1200 650)"/><use href="#bean" x="1240" y="690"/><use href="#bean" x="1150" y="700" transform="rotate(60 1150 700)"/></g>
+    <g fill="#ffe8cc"><circle cx="980" cy="120" r="2.5" opacity=".6"/><circle cx="1040" cy="200" r="2" opacity=".5"/><circle cx="950" cy="280" r="3" opacity=".4"/><circle cx="1090" cy="330" r="2" opacity=".5"/><circle cx="1010" cy="60" r="2" opacity=".4"/></g>
+  </svg>
+  <div class="copy">
+    <h1 class="split" id="h1"><span class="ln">朝は、</span><br><span class="ln">一杯から始めよう。</span></h1>
+    <p class="lead">自家焙煎の珈琲と、毎朝焼く焼き菓子。しずく町の角にある、16席の小さな喫茶店です。</p>
+    <div class="btns"><a class="btn main" href="#reserve">席を予約する</a><a class="btn" href="#menu">メニューを見る</a></div>
+    <div class="chip"><span class="dot" id="dot"></span><span id="status">本日 8:00 – 18:00 営業</span></div>
+  </div>
+</header>
+
+<section class="band statement" id="story" data-tone="light">
+  <div class="wrap">
+    <p class="big rv">豆は、<br>週に<em>二度</em>だけ焼く。</p>
+    <p class="rv">焙煎は火曜と金曜の朝だけ。焼いてから10日以内の豆しか使わないと決めているので、多くは焼きません。そのぶん、一杯ごとに香りが立ちます。</p>
+  </div>
+</section>
+
+<section class="band" id="look" data-tone="light" style="padding-top:0">
+  <div class="wrap look">
+    <figure class="rv">
+      <div class="ph"><svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="焙煎したての豆">
+        <rect width="600" height="750" fill="#170d08"/>
+        <circle cx="120" cy="150" r="90" fill="url(#bok)"/><circle cx="420" cy="110" r="120" fill="url(#bok)"/><circle cx="300" cy="260" r="70" fill="url(#bok)"/><circle cx="520" cy="300" r="60" fill="url(#bok)"/><circle cx="60" cy="330" r="50" fill="url(#bok)"/>
+        <ellipse cx="300" cy="600" rx="380" ry="190" fill="#2a170d"/>
+        <g id="pile"></g>
+      </svg></div>
+      <figcaption><h3>焙煎したての豆</h3><p>火曜と金曜の朝、店の奥で小さな焙煎機を回します。</p></figcaption>
+    </figure>
+    <figure class="rv">
+      <div class="ph"><svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="お皿にのったスコーンを真上から見たところ">
+        <rect width="600" height="750" fill="#d9b18a"/>
+        <circle cx="318" cy="388" r="230" fill="#b88d66"/>
+        <circle cx="300" cy="370" r="230" fill="#fbf8f4"/><circle cx="300" cy="370" r="178" fill="none" stroke="#ece4dc" stroke-width="6"/>
+        <g transform="translate(225 330)"><path d="M-80 10q-10-70 60-84 80-10 96 50 14 70-60 86-86 14-96-52z" fill="#b8752f"/><path d="M-62 6q-6-52 46-62 60-6 72 38 10 52-44 62-64 10-74-38z" fill="#e3a560"/><path d="M-40-10q20 8 34-6M-20 24q22-4 30 10" stroke="#a7652a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(370 440) rotate(30)"><path d="M-72 8q-8-62 54-74 70-8 84 44 12 62-54 76-76 12-84-46z" fill="#b8752f"/><path d="M-56 4q-4-46 40-54 52-4 62 34 8 46-38 54-56 8-64-34z" fill="#e8ad6b"/><path d="M-30-6q18 8 30-4" stroke="#a7652a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+        <path d="M330 250q30-34 64-6 26 26-6 46-34 20-58-4-16-18 0-36z" fill="#fffdf8"/><path d="M350 256q18-12 32 2" stroke="#efe6d8" stroke-width="5" fill="none"/>
+        <circle cx="200" cy="480" r="38" fill="#fbf8f4" stroke="#e6ddd4" stroke-width="6"/><circle cx="200" cy="480" r="28" fill="#b3202e"/><circle cx="190" cy="470" r="7" fill="#e0505c"/>
+        <circle cx="560" cy="90" r="120" fill="#efe8e1"/><circle cx="560" cy="90" r="96" fill="#3b1f10"/><circle cx="560" cy="90" r="96" fill="none" stroke="#9a6439" stroke-width="10"/>
+      </svg></div>
+      <figcaption><h3>毎朝7時のスコーン</h3><p>国産小麦と発酵バター。2回目は14時に焼き上がります。</p></figcaption>
+    </figure>
+    <figure class="rv">
+      <div class="ph"><svg viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ハンドドリップで珈琲を淹れているところ">
+        <rect width="600" height="750" fill="#e4dfda"/>
+        <rect y="610" width="600" height="140" fill="#cfc8c1"/>
+        <path d="M300 330v120" stroke="#6b3a1d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M120 150q0-50 60-50h80q60 0 60 50v70q0 40-40 40H160q-40 0-40-40z" fill="#2a2523"/>
+        <path d="M260 100q60 0 60 50v70q0 40-40 40h-20z" fill="#151211"/>
+        <rect x="150" y="80" width="140" height="22" rx="8" fill="#151211"/>
+        <path d="M150 140q-50 0-50 40v20" stroke="#151211" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M318 200q40-10 30-60" stroke="#2a2523" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M348 140q4-20-24-10" stroke="#2a2523" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M324 130q-20 40-24 200" stroke="#6b3a1d" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M220 450h160l-40 80h-80z" fill="#f7f4f1"/><path d="M300 450h80l-40 80h-40z" fill="#ddd5cd"/><rect x="206" y="440" width="188" height="14" rx="6" fill="#f7f4f1"/>
+        <path d="M232 540h136q20 0 20 20v40q0 14-14 14H226q-14 0-14-14v-40q0-20 20-20z" fill="#ffffff" opacity=".55"/>
+        <path d="M222 572h156v28q0 10-10 10H232q-10 0-10-10z" fill="#4a2612"/>
+        <rect x="212" y="540" width="176" height="74" rx="18" fill="none" stroke="#ffffff" stroke-width="5" opacity=".8"/>
+      </svg></div>
+      <figcaption><h3>一杯ずつハンドドリップ</h3><p>注文を受けてから豆を挽き、3分かけて淹れます。</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="menu" data-tone="dark">
+  <div class="wrap">
+    <div class="menuhead">
+      <h2 style="margin:0">メニュー</h2>
+      <div class="tabs" role="tablist" aria-label="メニューの種類">
+        <button class="tab" role="tab" id="t-drink" data-k="drink" aria-selected="true">ドリンク</button>
+        <button class="tab" role="tab" id="t-food" data-k="food" aria-selected="false">フード</button>
+        <button class="tab" role="tab" id="t-sweet" data-k="sweet" aria-selected="false">焼き菓子</button>
+      </div>
+    </div>
+    <div class="board" id="board" role="tabpanel"></div>
+    <p class="note">価格はすべて税込です。ドリンクとセットの焼き菓子は100円引きになります。</p>
+  </div>
+</section>
+
+<section class="band" id="day" data-tone="light">
+  <div class="wrap day">
+    <div>
+      <h2>しずく舎の一日</h2>
+      <p class="sub">朝は焙煎の香り、昼は軽いごはん、午後は焼きたてのお菓子。平日の14時〜16時は比較的すいていて、読書や作業にもおすすめです。</p>
+    </div>
+    <ol class="times">
+      <li><time>8:00</time><div><h3>モーニング</h3><p>ドリンクにトーストとゆで卵が付きます（11時まで）。</p></div></li>
+      <li><time>11:30</time><div><h3>ランチ</h3><p>日替わりのスープとサンドイッチ。数量限定です。</p></div></li>
+      <li><time>14:00</time><div><h3>午後の焼き上がり</h3><p>2回目のスコーンが焼き上がります。テイクアウトもどうぞ。</p></div></li>
+      <li><time>17:30</time><div><h3>ラストオーダー</h3><p>18時閉店。豆の量り売りは閉店まで承ります。</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="access" data-tone="light" style="padding-top:0">
+  <div class="wrap">
+    <h2>お知らせ</h2>
+    <ul class="news">
+      <li><time datetime="2026-11-20">2026.11.20</time><span>冬の限定スコーン「焼きりんごとシナモン」を販売開始しました。</span></li>
+      <li><time datetime="2026-11-12">2026.11.12</time><span>年末年始は12月29日〜1月3日までお休みをいただきます。</span></li>
+      <li><time datetime="2026-11-01">2026.11.01</time><span>新しい豆「エチオピア・浅煎り」が入荷しました。</span></li>
+    </ul>
+    <div class="access">
+      <div>
+        <h2>アクセス・営業時間</h2>
+        <table>
+          <tr><th>住所</th><td>東京都みどり区しずく町2-8-1 1階</td></tr>
+          <tr><th>最寄駅</th><td>しずく町駅 南口から徒歩4分</td></tr>
+          <tr><th>営業時間</th><td><span style="white-space:nowrap">8:00 – 18:00</span>（L.O. 17:30）</td></tr>
+          <tr><th>定休日</th><td>毎週水曜日</td></tr>
+          <tr><th>電話</th><td><a href="tel:0355501234">03-5550-1234</a></td></tr>
+          <tr><th>席数</th><td>16席（カウンター6・テーブル10）、全席禁煙</td></tr>
+          <tr><th>お支払い</th><td>現金、クレジットカード、交通系IC、QRコード決済</td></tr>
+        </table>
+      </div>
+      <form class="res" id="reserve" novalidate>
+        <h2 style="margin-bottom:4px">席のご予約</h2>
+        <p class="sub" style="font-size:15px;margin:0">4名様以上、またはお急ぎの方はお電話でどうぞ。</p>
+        <label for="f-name">お名前</label>
+        <input id="f-name" autocomplete="name" placeholder="例：山田 花子">
+        <div class="err" id="e-name">お名前を入力してください</div>
+        <div class="row">
+          <div><label for="f-date">日付</label><input id="f-date" type="date"><div class="err" id="e-date">水曜日以外の日付を選んでください</div></div>
+          <div><label for="f-time">時間</label><select id="f-time"></select></div>
+        </div>
+        <div class="row">
+          <div><label for="f-ppl">人数</label><select id="f-ppl"><option>1名</option><option selected>2名</option><option>3名</option><option>4名</option></select></div>
+          <div><label for="f-seat">お席の希望</label><select id="f-seat"><option>どこでも</option><option>カウンター</option><option>テーブル</option></select></div>
+        </div>
+        <label for="f-memo">ご要望（任意）</label>
+        <textarea id="f-memo" placeholder="ベビーカーで伺います、など"></textarea>
+        <button class="btn main" type="submit">予約内容を確認する</button>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="end">また、明日の朝に。</p>
+    <div><p>しずく舎　自家焙煎珈琲と焼き菓子<br>東京都みどり区しずく町2-8-1 1階<br>Tel 03-5550-1234　水曜定休</p></div>
+    <div><ul><li><a href="#story">こだわり</a></li><li><a class="hs" href="#look">店のこと</a></li><li><a href="#menu">メニュー</a></li></ul></div>
+    <div><ul><li><a href="#day">しずく舎の一日</a></li><li><a href="#access">アクセス</a></li><li><a href="#reserve">ご予約</a></li></ul></div>
+    <p class="sample">このサイトはWeb制作のサンプルです。店名・住所・電話番号・メニューはすべて架空のもので、予約フォームは送信されません。　<a href="./">制作：ウエノマサト ― 制作実績のトップへ戻る</a></p>
+  </div>
+</footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const h1=document.getElementById('h1');
+let i=0;
+for(const node of [...h1.querySelectorAll('.ln')].flatMap(l=>[...l.childNodes])){
+  if(node.nodeType!==3)continue;
+  const frag=document.createDocumentFragment();
+  for(const ch of node.textContent){const s=document.createElement('span');s.textContent=ch;s.style.setProperty('--i',i++);frag.appendChild(s);}
+  node.replaceWith(frag);
+}
+requestAnimationFrame(()=>document.body.classList.add('go'));
+
+const pile=document.getElementById('pile');
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let beans='';
+for(let k=0;k<46;k++){
+  const x=40+rnd()*520,y=470+rnd()*270,sc=2.2+rnd()*1.6+(y-470)/200,r=Math.round(rnd()*180);
+  beans+=`<use href="#bean" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r}) scale(${sc.toFixed(2)})"/>`;
+}
+pile.innerHTML=beans;
+
+const scene=document.getElementById('scene');
+const fit=()=>scene.setAttribute('preserveAspectRatio',innerWidth<700?'xMaxYMid slice':'xMidYMid slice');
+fit();addEventListener('resize',fit);
+
+const toneObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)document.body.dataset.tone=e.target.dataset.tone;},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-tone]:not(body)').forEach(s=>toneObs.observe(s));
+
+if(!reduce&&'IntersectionObserver' in window){
+  const revObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.remove('pre');revObs.unobserve(e.target);}},{rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.rv').forEach((el,n)=>{
+    if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');el.style.transitionDelay=(el.closest('.look')?(n%3)*120:0)+'ms';revObs.observe(el);}
+  });
+}
+
+const menu={
+  drink:[["しずくブレンド","中深煎り。ナッツとチョコレートのような甘い余韻",550,"人気"],["本日のシングルオリジン","5種類から選べます。豆の説明はカウンターで",650,""],["カフェラテ","深煎りのエスプレッソに牛乳をたっぷり",600,""],["水出しアイスコーヒー","12時間かけて抽出した、すっきりした一杯",600,""],["ほうじ茶ラテ","京都の焙じ茶を使った、甘さ控えめのラテ",580,""],["りんごジュース","青森県産ストレート果汁100%",500,""]],
+  food:[["モーニングセット","トースト・ゆで卵・ドリンク（〜11:00）",700,""],["たまごサンド","厚焼き卵と自家製マヨネーズ。サラダ付き",900,"人気"],["日替わりスープセット","スープ・パン・小さなサラダ",950,""],["チーズトースト","はちみつをかけて甘じょっぱく",650,""],["キッズプレート","小さなサンドとフルーツ、りんごジュース",800,""],["グラノーラヨーグルト","自家製グラノーラと季節のジャム",600,""]],
+  sweet:[["焼きりんごとシナモンのスコーン","冬季限定。クロテッドクリーム添え",480,"限定"],["プレーンスコーン","外はさっくり、中はしっとり",380,""],["バナナマフィン","完熟バナナとくるみ入り",420,""],["ほろほろクッキー（3枚）","アーモンドプードルの口どけ",350,""],["バスクチーズケーキ","表面を焦がした濃厚なチーズケーキ",580,"人気"],["季節のパウンドケーキ","今月はいちじくとほうじ茶",450,""]]
+};
+const board=document.getElementById('board');
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+const show=k=>{
+  board.innerHTML=menu[k].map(([n,d,p,t])=>`<div class="item"><b>${n}${t?`<em class="tag">${t}</em>`:''}</b><div class="pr">${yen(p)}</div><span>${d}</span></div>`).join('');
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  board.setAttribute('aria-labelledby','t-'+k);
+};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+show('drink');
+
+const now=new Date();
+const wed=now.getDay()===3;
+const mins=now.getHours()*60+now.getMinutes();
+const isOpen=!wed&&mins>=480&&mins<1080;
+document.getElementById('status').textContent=wed?'本日は定休日です（水曜）':(isOpen?'ただいま営業中　8:00 – 18:00':'本日の営業 8:00 – 18:00');
+document.getElementById('dot').classList.toggle('off',!isOpen);
+
+const ts=document.getElementById('f-time');
+const slots=[];
+for(let m=480;m<=1020;m+=30)slots.push(`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`);
+ts.innerHTML=slots.map(s=>`<option${s==='14:00'?' selected':''}>${s}</option>`).join('');
+const fd=document.getElementById('f-date');
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const nx=new Date(now);nx.setDate(nx.getDate()+1);if(nx.getDay()===3)nx.setDate(nx.getDate()+1);
+fd.min=iso(now);fd.value=iso(nx);
+
+const form=document.getElementById('reserve');
+const msg=document.getElementById('msg');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('f-name').value.trim();
+  const dd=fd.value?new Date(fd.value+'T00:00'):null;
+  const badDate=!dd||dd.getDay()===3;
+  document.getElementById('e-name').classList.toggle('on',!name);
+  document.getElementById('e-date').classList.toggle('on',badDate);
+  if(!name||badDate){msg.classList.remove('on');return;}
+  const wk='日月火水木金土'[dd.getDay()];
+  msg.innerHTML=`<b>${esc(name)} 様</b><br>${dd.getMonth()+1}月${dd.getDate()}日（${wk}）${ts.value}〜／${document.getElementById('f-ppl').value}／${document.getElementById('f-seat').value}<br><small>サンプルサイトのため、実際には送信されません。</small>`;
+  msg.classList.add('on');
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ウエノマサト｜飲食店のホームページと多言語メニュー</title>
+<meta name="description" content="カフェ・飲食店向けに、英語・中国語・韓国語の多言語メニューと、スマートフォンで見やすいシンプルなホームページを制作しています。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23173f63'/%3E%3Cpath d='M6 8h12M6 12h12M6 16h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1d21;--sub:#55575e;--line:#e3e1dc;--bg:#fbfaf7;--card:#ffffff;--acc:#173f63;--acc-soft:#e8eef4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "Noto Sans JP",system-ui,sans-serif}
+h1,h2,h3,.name{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+a{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;min-height:64px}
+.name{font-weight:900;font-size:20px;text-decoration:none;color:var(--ink)}
+.name small{font:500 13px "Noto Sans JP",sans-serif;color:var(--sub);margin-left:10px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:999px}
+nav a:hover{background:var(--acc-soft)}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.kicker{font-size:14px;font-weight:700;color:var(--acc);letter-spacing:.08em;margin:0 0 14px}
+h1{font-size:clamp(32px,5.2vw,56px);line-height:1.2;font-weight:900;letter-spacing:-.01em;margin:0 0 22px}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--sub);max-width:36em;margin:0}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;padding:0;list-style:none}
+.langs li{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+section{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin:0 0 8px}
+.sec-lead{color:var(--sub);margin:0 0 28px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line);background:#eee}
+.work .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.work h3{font-size:20px;margin:0;line-height:1.4}
+.work p{margin:0;color:var(--sub);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.tags li{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--sub)}
+.btn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.btn:hover{background:#0f2d48}
+.fic{font-size:13px;color:var(--sub);margin:18px 0 0}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.price h3{font-size:19px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:11px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;font-weight:700;padding-left:12px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--sub);margin:16px 0 0}
+.points{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.points li{padding:16px 0 0;border-top:2px solid var(--ink)}
+.points b{display:block;font-size:16px;margin-bottom:4px}
+.points span{color:var(--sub);font-size:15px}
+.contact{background:var(--acc);color:#fff;border-radius:16px;padding:clamp(24px,4vw,40px);border:0}
+.contact h2{color:#fff}
+.contact p{margin:0;max-width:40em;color:#dfe8f1}
+footer{padding:28px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:760px){.works,.prices,.points{grid-template-columns:minmax(0,1fr)}.name small{display:block;margin:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="./">ウエノマサト<small>飲食店のホームページと多言語メニュー</small></a>
+    <nav aria-label="ページ内メニュー"><a href="#works">制作実績</a><a href="#price">料金の目安</a><a href="#about">進め方</a><a href="#contact">ご依頼</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="kicker">CAFE &amp; RESTAURANT WEB / MENU</p>
+    <h1>お店の魅力を、<br>海外のお客さまにも<br>届く形に。</h1>
+    <p class="lead">カフェ・飲食店向けに、英語・中国語・韓国語の多言語メニューと、スマートフォンで見やすいシンプルなホームページを作っています。メニューとホームページをまとめてご依頼いただくこともできます。</p>
+    <ul class="langs" aria-label="対応言語"><li>日本語</li><li>English</li><li lang="zh-Hans">中文（简体）</li><li lang="ko">한국어</li></ul>
+  </div>
+
+  <section id="works">
+    <div class="wrap">
+      <h2>制作実績（サンプル）</h2>
+      <p class="sec-lead">架空のカフェ「しずく舎」を想定して制作したサンプルです。</p>
+      <div class="works">
+        <article class="work">
+          <img src="thumb-shizukusha.jpg" alt="しずく舎のホームページ。暗い背景にスポットライトの当たったコーヒーカップと「朝は、一杯から始めよう。」の見出し" width="1280" height="800" loading="lazy">
+          <div class="body">
+            <h3>しずく舎　カフェの公式サイト</h3>
+            <p>1ページ構成のカフェ公式サイトです。こだわり・メニュー・一日の流れ・アクセス・席の予約（見本）までをまとめました。</p>
+            <ul class="tags"><li>スマートフォン対応</li><li>メニューの切り替え</li><li>営業中の表示</li><li>予約フォーム（見本）</li></ul>
+            <a class="btn" href="shizukusha.html">サイトを見る</a>
+          </div>
+        </article>
+        <article class="work">
+          <img src="thumb-menu.jpg" alt="しずく舎の4か国語メニュー。ドリンクの名前と価格の下に英語・中国語・韓国語の訳が並ぶA4の紙面" width="1280" height="800" loading="lazy">
+          <div class="body">
+            <h3>しずく舎　4か国語メニュー（A4・2枚）</h3>
+            <p>ドリンク・フード・焼き菓子の22品を、日本語・英語・中国語（簡体字）・韓国語で表記したメニューです。注文方法やお支払い方法の案内も4か国語で入れています。</p>
+            <ul class="tags"><li>A4印刷対応</li><li>PDF保存</li><li>人気・限定マーク</li><li>スマートフォンでも表示</li></ul>
+            <a class="btn" href="shizukusha-menu.html">メニューを見る</a>
+          </div>
+        </article>
+      </div>
+      <p class="fic">※「しずく舎」は架空のお店です。店名・住所・電話番号・メニュー・価格はすべて制作用のもので、実在のお店のお仕事ではありません。</p>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <h2>料金の目安</h2>
+      <p class="sec-lead">最初の3件は、実績づくりのための価格でお受けしています（税抜）。</p>
+      <div class="prices">
+        <div class="price">
+          <h3>多言語メニュー</h3>
+          <table>
+            <tr><td>英語のみ・10品まで</td><td>5,000円</td></tr>
+            <tr><td>4か国語（日・英・中・韓）・20品まで</td><td>12,000円</td></tr>
+            <tr><td>5言語・30品まで＋店頭POP</td><td>20,000円</td></tr>
+          </table>
+        </div>
+        <div class="price">
+          <h3>ホームページ</h3>
+          <table>
+            <tr><td>1ページのシンプルなサイト</td><td>20,000円</td></tr>
+            <tr><td>動きのある演出付き</td><td>30,000円</td></tr>
+            <tr><td>多言語メニューとのセット</td><td>35,000円</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="note">内容や品数によって変わることがあります。お見積もりはご依頼内容を伺ってからお出しします。</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>進め方とお約束</h2>
+      <p class="sec-lead">はじめてのご依頼でも安心していただけるよう、できることとできないことをはっきりお伝えします。</p>
+      <ul class="points">
+        <li><b>AIの補助を使っています</b><span>翻訳や制作にはAI（DeepL・Claude）の補助を使い、表記や表示は自分で一つずつ確認しています。ネイティブスピーカーによるチェックは含みません。</span></li>
+        <li><b>やりとりはクラウドワークスで</b><span>ご相談から納品まで、クラウドワークスのメッセージで進めます。外部での直接のやりとりは行っていません。</span></li>
+        <li><b>作業時間</b><span>毎日1〜2時間ほど作業しています。納期はご依頼内容を伺ってからご相談のうえで決めます。</span></li>
+        <li><b>そのほかにできること</b><span>Excel・Googleスプレッドシートでのデータ入力や整理、Python を使ったCSVの整理もお受けできます。大学では数学を専攻していました。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <h2>ご依頼・ご相談</h2>
+        <p>クラウドワークスのメッセージからお気軽にご連絡ください。メニューの品数や、載せたい言語が決まっていなくても大丈夫です。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© ウエノマサト　｜　掲載している「しずく舎」はすべて架空のお店の制作サンプルです。</div>
+</footer>
+</body>
+</html>
